@@ -2,13 +2,13 @@
 
 [Português](README_PT.md) · [Frontend overview](https://github.com/edu-assets/app-eduassets/blob/main/README.md) · [Backend overview](https://github.com/edu-assets/api-eduassets/blob/main/README.md)
 
-This repository is the canonical source for eduAssets documentation shared by the frontend, backend, and portfolio. Public product guides are bilingual. The documentation is hosted at https://docs.eduassets.tech; the application keeps its catalog and reader code in app-eduassets, while this repository owns the Markdown.
+This repository is the canonical source for eduAssets documentation shared by the frontend, backend, and portfolio. Public project guides are bilingual. The documentation is hosted at https://docs.eduassets.tech; the application keeps its catalog and reader code in app-eduassets, while this repository owns the Markdown.
 
-**Product status:** official version 1.8.0, released 2026-11-24. The bilingual [changelog](public/docs/CHANGELOG_EN.md) records the release and prior dated history.
+**Project status:** official version 1.8.0, released 2026-11-24. The bilingual [changelog](public/docs/CHANGELOG_EN.md) records the release and prior dated history.
 
 ## Repository layout
 
-- `public/docs/` — bilingual product, architecture, API, development, deployment, operations, and hardware guides, plus the existing PDF/image manuals. These are the documents intended for the in-app documentation modal.
+- `public/docs/` — bilingual project, architecture, API, development, deployment, operations, and hardware guides, plus the existing PDF/image manuals. These are the documents intended for the in-app documentation modal.
 - `operations/backend/` — maintainer recovery procedure and Nginx deployment-template guides. They are outside the app’s modal catalog and refer to sample configuration files in the backend repository. The recovery guide contains no passwords or production connection strings; use it only with authorized database access and an approved recovery window.
 - `README_PT.md` — this repository guide in Brazilian Portuguese.
 
