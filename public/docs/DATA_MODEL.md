@@ -96,6 +96,7 @@ The Prisma datasource is PostgreSQL. Scalar fields are non-nullable unless their
 | `emprestimoId` | `Int` | No | Foreign-key scalar to `Emprestimo.id` |
 | `equipamentoId` | `Int` | No | Foreign-key scalar to `Equipamento.id` |
 | `quantidade` | `Int` | No | — |
+| `quantidadeDevolvida` | `Int` | No | `0`; units already back (partial return); `CHECK` between `0` and `quantidade` |
 | `emprestimo` | `Emprestimo` | No | Prisma relation, N:1 |
 | `equipamento` | `Equipamento` | No | Prisma relation, N:1 |
 

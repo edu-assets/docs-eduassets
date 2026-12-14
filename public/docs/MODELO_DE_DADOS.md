@@ -96,6 +96,7 @@ O datasource do Prisma é PostgreSQL. Os campos escalares são não nulos, salvo
 | `emprestimoId` | `Int` | Não | Escalar de chave estrangeira para `Emprestimo.id` |
 | `equipamentoId` | `Int` | Não | Escalar de chave estrangeira para `Equipamento.id` |
 | `quantidade` | `Int` | Não | — |
+| `quantidadeDevolvida` | `Int` | Não | `0`; unidades que já voltaram (devolução parcial); `CHECK` entre `0` e `quantidade` |
 | `emprestimo` | `Emprestimo` | Não | Relação Prisma, N:1 |
 | `equipamento` | `Equipamento` | Não | Relação Prisma, N:1 |
 
