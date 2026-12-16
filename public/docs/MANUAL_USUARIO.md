@@ -73,7 +73,7 @@ O painel aparece no menu e no título como **Novo empréstimo**. Requer **Editor
 
 ![Novo empréstimo com dois itens adicionados e o Resumo do empréstimo ao lado](manual/pt/03-novo-emprestimo.png)
 
-1. Em **Dados do Empréstimo**, preencha **Solicitante** (vem com **Aluno**; troque pelo nome do aluno se souber; para usuários logados, o campo sugere nomes já usados) e selecione o **Responsável**.
+1. Em **Dados do Empréstimo**, selecione o **Responsável** e confira o **Solicitante** (vem com **Aluno**; troque pelo nome do aluno se souber; para usuários logados, o campo sugere nomes já usados).
 2. Confira **Data e Hora** (início da retirada). O campo é preenchido automaticamente; clique nele se precisar escolher outra data ou horário.
 3. Em **Itens do Empréstimo**, escolha **Equipamento**, informe **Qtd.** e clique em **Adicionar**. Repita para cada modelo; os itens aparecem em **Itens adicionados** como chips compactos, com o ícone do equipamento e só o modelo em uma linha (a categoria aparece ao passar o mouse e para leitores de tela).
 4. Se necessário, preencha **Observação (opcional)**.
@@ -81,7 +81,7 @@ O painel aparece no menu e no título como **Novo empréstimo**. Requer **Editor
 O **Resumo do empréstimo**, ao lado do formulário (no celular, com o botão de registrar fixo na parte de baixo da tela), mostra o que já foi preenchido; o que ainda falta aparece em laranja, com um ícone (por exemplo, **Falta escolher** no responsável).
 5. Clique em **Registrar empréstimo** (ou Ctrl+Enter). Quando **Data e Hora** está no futuro, o botão mostra **Agendar**.
 
-**Atalhos:** **/** leva à busca da tela aberta; Ctrl+Enter registra o empréstimo. **Adicionar** só habilita depois de escolher o equipamento, e Enter também adiciona.
+**Atalhos:** **/** leva à busca da tela aberta (o campo de busca mostra a tecla **/** no computador); Ctrl+Enter registra o empréstimo (lembrete abaixo do botão). A lista completa fica em **Ajuda › Atalhos do teclado**. **Adicionar** só habilita depois de escolher o equipamento, e Enter também adiciona.
 
 **Agendamentos:** uma retirada com data e hora mais de 5 minutos no futuro vira um **agendamento** (status **Agendado**), com até 15 dias de antecedência. Ao enviar uma data futura, abre a janela de agendamento **Gostaria de agendar o uso desses equipamentos?**, com um aviso de que os equipamentos ficarão reservados e os campos **Início do agendamento** (a data escolhida) e **Devolução prevista** (início mais 1 hora, posterior ao início, janela de até 15 dias). **Agendar** confirma; **Cancelar** volta ao formulário sem registrar nada. Empréstimos imediatos não pedem devolução prevista: o sistema considera o fim do dia atual.
 
@@ -152,7 +152,7 @@ O **Dashboard** apresenta os cartões **Total**, **Disponíveis**, **Emprestados
 
 ![Dashboard, aba Estoque, com um modelo esgotado e um desativado](manual/pt/08-dashboard-estoque.png)
 
-- Na aba **Estoque**, consulte os totais por categoria; o selo **Esgotado** aparece quando não há unidade disponível e **Estoque baixo** quando 10% ou menos do total (no mínimo 1 unidade) está disponível. Equipamentos desativados aparecem esmaecidos, com o selo **Desativado**, e não entram nos totais dos cartões. Clique em uma linha para abrir os detalhes somente leitura da categoria.
+- Na aba **Estoque**, consulte por modelo as colunas **Total**, **Disponível**, **Emprestados**, **Em manutenção** e **Quebrado** (no celular, em grade dentro de cada cartão); o selo **Esgotado** aparece quando não há unidade disponível e **Estoque baixo** quando 10% ou menos do total (no mínimo 1 unidade) está disponível. Equipamentos desativados aparecem esmaecidos, com o selo **Desativado**, e não entram nos totais dos cartões. Clique em uma linha para abrir os detalhes somente leitura da categoria.
 - Na aba **Histórico**, veja empréstimos registrados, datas, itens e status. Agendamentos aparecem com o selo **Agendado**; os que passaram da janela sem retirada aparecem como **Expirado** (laranja), e os resolvidos como não retirados, como **Não retirado**. O detalhe mostra a retirada agendada e a retirada real, a devolução prevista e, quando houver, a observação da resolução. No Modo Convidado, os campos de identificação/observação ficam mascarados ou indisponíveis; usuários autenticados veem os dados conforme sua autorização. Clique em **Detalhes** quando disponível. Usuários autenticados também veem a autoria (quem registrou e quem devolveu); Convidados nunca recebem esses dados. Registros que já existiam antes de a autoria ser registrada não mostram a linha (em vez de "Registrado por —"). Os detalhes do estoque mostram quem cadastrou e alterou o equipamento. No celular, os cartões do Histórico têm hierarquia mais clara (título, status e detalhes separados, como nos cartões de **Estoque**). Na primeira carga, o Dashboard exibe esqueletos de carregamento e contadores "—"; se a carga falhar, aparece um erro no painel com **Tentar novamente**.
 ![Dashboard, aba Histórico, com os filtros de status e período](manual/pt/09-dashboard-historico.png)
 
@@ -287,7 +287,7 @@ A troca é permitida somente para a conta autenticada e exige a senha atual. Se 
 
 ## 12. Minha conta
 
-No menu do usuário, abra **Minha conta**. O painel mostra o avatar, o nome, o nível de acesso e o login da conta, o botão **Sair** e **Sua atividade**: os seus números de empréstimos em aberto, ocorrências abertas e ocorrências resolvidas, e os seus empréstimos mais recentes. Quando você tem mais empréstimos em aberto do que os listados, uma linha avisa quantos faltam e leva a **Devoluções**. Os dados são somente leitura; para trocar a senha, use **Segurança** (seção 11). No Modo Convidado, ações bloqueadas mostram "Faça login para registrar alterações."
+No menu do usuário, abra **Minha conta**; enquanto ela está aberta, o seu nome na barra lateral fica destacado como a tela ativa. O painel mostra o avatar, o nome, o nível de acesso e o login da conta, o botão **Sair** e **Sua atividade**: os seus números de empréstimos em aberto, ocorrências abertas e ocorrências resolvidas, e os seus empréstimos mais recentes. Quando você tem mais empréstimos em aberto do que os listados, uma linha avisa quantos faltam e leva a **Devoluções**. Os dados são somente leitura; para trocar a senha, use **Segurança** (seção 11). No Modo Convidado, ações bloqueadas mostram "Faça login para registrar alterações."
 
 ![Minha conta com os dados da conta e Sua atividade](manual/pt/15-minha-conta.png)
 

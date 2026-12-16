@@ -73,7 +73,7 @@ The sidebar item and the panel title are **New loan**. It requires an **Editor**
 
 ![New loan with two items added and the Loan summary beside it](manual/en/03-novo-emprestimo.png)
 
-1. Under **Loan Details**, fill in **Requester** (for signed-in users the field suggests names already used) and select the **Responsible** person.
+1. Under **Loan Details**, select the **Responsible** person and check the **Requester** (it starts as **Aluno**, the default for a student; replace it with the student's name if you know it; for signed-in users the field suggests names already used).
 2. Check **Date and Time** (the start of the pickup). It is filled automatically; click it to choose a different date or time when needed.
 3. Under **Loan Items**, choose **Equipment**, enter **Qty.**, and click **Add**. Repeat for each model; items appear under **Added items** as compact chips with the equipment icon and only the model name on one line (the category appears on hover and for screen readers).
 4. Optionally fill in **Note**.
@@ -81,7 +81,7 @@ The sidebar item and the panel title are **New loan**. It requires an **Editor**
 The **Loan summary**, beside the form (on phones, with the register button fixed at the bottom of the screen), shows what is already filled in; anything still missing appears in orange with an icon (for example, **Not chosen yet** for the responsible person).
 5. Click **Register loan** (or Ctrl+Enter). When **Date and Time** is in the future, the button reads **Schedule**.
 
-**Shortcuts:** **/** jumps to the search of the open screen; Ctrl+Enter registers the loan. **Add** is enabled only after choosing the equipment, and Enter also adds.
+**Shortcuts:** **/** jumps to the search of the open screen (on a computer the search field shows the **/** key); Ctrl+Enter registers the loan (reminder below the button). The full list is in **Help › Keyboard shortcuts**. **Add** is enabled only after choosing the equipment, and Enter also adds.
 
 **Schedules:** a pickup more than 5 minutes in the future becomes a **schedule** (status **Scheduled**), up to 15 days ahead. When you submit a future date, the scheduling window **Would you like to schedule the use of this equipment?** opens, with a notice that the equipment will be reserved and the fields **Schedule start** (the chosen date) and **Expected return** (start plus 1 hour, after the start, window of up to 15 days). **Schedule** confirms; **Cancel** returns to the form without saving anything. Immediate loans do not ask for an expected return: the system uses the end of the current day.
 
@@ -152,7 +152,7 @@ The **Dashboard** shows **Total**, **Available**, **On Loan**, **In maintenance*
 
 ![Dashboard, Stock tab, with one model out of stock and one deactivated](manual/en/08-dashboard-estoque.png)
 
-- In **Stock**, review totals by category; the **Out of stock** badge appears when no unit is available and **Low stock** when 10% or less of the total (at least 1 unit) is available. Deactivated equipment is dimmed, with the **Deactivated** badge, and is not counted in the cards. Click a row for the category's read-only details.
+- In **Stock**, review per model the **Total**, **Available**, **On Loan**, **In maintenance** and **Broken** columns (on phones, as a grid inside each card); the **Out of stock** badge appears when no unit is available and **Low stock** when 10% or less of the total (at least 1 unit) is available. Deactivated equipment is dimmed, with the **Deactivated** badge, and is not counted in the cards. Click a row for the category's read-only details.
 - In **History**, review loan dates, items, and status. Schedules appear with the **Scheduled** badge; those past their window without a pickup appear as **Expired** (orange), and those resolved as not picked up as **Not picked up**. The detail shows the scheduled and actual pickup times, the expected return and, when there is one, the resolution note. Guest Mode masks/unavailable requester/responsible identities and notes; authenticated users see fields permitted by their authorization. Signed-in users also see authorship (who registered and who returned); Guests never receive this data. Records that existed before authorship was recorded show no authorship line (instead of "Registered by —"). Stock details show who created and changed the equipment. On phones the History cards have a clearer hierarchy (title, status and details separated, like the **Stock** cards). On first load the Dashboard shows loading skeletons and "—" counters; if loading fails, an in-panel error with **Try again** appears. Click **Details** when available.
 ![Dashboard, History tab, with the status and period filters](manual/en/09-dashboard-historico.png)
 
@@ -287,7 +287,7 @@ Changing a password is available only to the authenticated account and requires 
 
 ## 12. My account
 
-In the user menu, open **My account**. The panel shows the avatar, name, access level and login of the account, the **Log out** button and **Your activity**: your counts of open loans, open incidents and resolved incidents, and your most recent loans. When you have more open loans than are listed, a line says how many more and leads to **Returns**. The data is read-only; to change your password, use **Security** (section 11). In Guest Mode, blocked actions show "Sign in to save changes."
+In the user menu, open **My account**; while it is open, your name in the sidebar is highlighted as the active screen. The panel shows the avatar, name, access level and login of the account, the **Log out** button and **Your activity**: your counts of open loans, open incidents and resolved incidents, and your most recent loans. When you have more open loans than are listed, a line says how many more and leads to **Returns**. The data is read-only; to change your password, use **Security** (section 11). In Guest Mode, blocked actions show "Sign in to save changes."
 
 ![My account with the account details and Your activity](manual/en/15-minha-conta.png)
 
