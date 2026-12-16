@@ -24,7 +24,7 @@ The current data model tracks quantities by **category/model**. It does not prov
 
 ![Entry screen with login, password and Continue as guest](manual/en/01-entrada.png)
 
-1. On the entry screen, enter **E-mail / Login** and **Password**; for limited read-only access, choose **Continue as guest**.
+1. On the entry screen, enter **E-mail / Login** and **Password**; for limited read-only access, choose **Continue as guest**. Switch the language at the top right, with **PT** or **EN**.
 2. Click **Sign in**. After sign-in, the user menu shows the account avatar, name and role (each user always gets the same avatar; Guest Mode shows the guest avatar). In Guest Mode, the menu footer shows **Guest** and **Read-only** with a **Sign in** button (on phones, **Sign in** sits at the top of the screen); **New loan** shows the notice "Sign in to save changes." and unavailable actions are announced as such.
 3. To end the session, open the user menu and click **Log out**. The system requests revocation from the backend, removes this device's notification subscription (if any) and returns to the login screen.
 
@@ -69,7 +69,7 @@ Numbers in red mean broken units or missing stock; in orange, something that nee
 
 ## 4. New loan
 
-The sidebar item and the panel title are **New loan**. It requires an **Editor** or **Administrator** session; guests see the notice "Sign in to save changes." before the form.
+The sidebar item is **Lend**; the panel title is **New loan**. It requires an **Editor** or **Administrator** session; guests see the notice "Sign in to save changes." before the form.
 
 ![New loan with two items added and the Loan summary beside it](manual/en/03-novo-emprestimo.png)
 

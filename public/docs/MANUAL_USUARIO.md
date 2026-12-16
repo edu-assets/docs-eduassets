@@ -24,7 +24,7 @@ O modelo atual acompanha quantidades por **categoria/modelo**. Ele não faz rast
 
 ![Tela de entrada com login, senha e Continuar como convidado](manual/pt/01-entrada.png)
 
-1. Na tela de entrada, preencha **E-mail / Login** e **Senha**; para leitura limitada, selecione **Continuar como convidado**.
+1. Na tela de entrada, preencha **E-mail / Login** e **Senha**; para leitura limitada, selecione **Continuar como convidado**. O idioma muda no canto superior direito, em **PT** ou **EN**.
 2. Clique em **Entrar**. Após o login, o menu mostra o avatar, o nome e o papel da conta (cada usuário tem sempre o mesmo avatar; no Modo Convidado aparece o avatar de convidado). No Modo Convidado, o rodapé do menu mostra **Convidado** e **Somente leitura**, com o botão **Entrar** (no celular, **Entrar** fica no topo da tela); o **Novo empréstimo** mostra o aviso "Faça login para registrar alterações." e as ações indisponíveis são anunciadas como tal.
 3. Para encerrar a sessão, abra o menu do usuário e clique em **Sair**. O sistema solicita a revogação ao backend, remove a inscrição de notificações deste dispositivo (se houver) e retorna à tela de login.
 
@@ -69,7 +69,7 @@ Números em vermelho indicam quebra ou falta de estoque; em laranja, algo que pe
 
 ## 4. Novo empréstimo
 
-O painel aparece no menu e no título como **Novo empréstimo**. Requer **Editor** ou **Administrador**; convidados veem o aviso "Faça login para registrar alterações." antes do formulário.
+No menu, o painel se chama **Emprestar**; o título da tela é **Novo empréstimo**. Requer **Editor** ou **Administrador**; convidados veem o aviso "Faça login para registrar alterações." antes do formulário.
 
 ![Novo empréstimo com dois itens adicionados e o Resumo do empréstimo ao lado](manual/pt/03-novo-emprestimo.png)
 
