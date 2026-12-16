@@ -42,8 +42,8 @@ O navegador usa exclusivamente sessão por cookie `HttpOnly`, com validade do JW
 
 O RFID é um caminho alternativo de login, não um requisito do sistema nem um substituto do login por senha.
 
-1. Um **Administrador** abre **Cadastros → Usuários**, abre o menu **⋯** da conta e escolhe **Cartão RFID**.
-2. Na tela **Cartão RFID** (aberta no lugar da lista de **Cadastros**, com **Voltar**), use **Gerar token e vincular cartão**. O backend envia a credencial ao bridge para gravação e retorna somente uma confirmação; a resposta da API não expõe o token RFID.
+1. Um **Administrador** abre **Cadastros → Usuários**, abre o menu **⋯** da conta e escolhe **Cartão de acesso** (o cartão RFID).
+2. Na tela **Cartão de acesso** (aberta no lugar da lista de **Cadastros**, com **Voltar**), use **Gerar token e vincular cartão**. O backend envia a credencial ao bridge para gravação e retorna somente uma confirmação; a resposta da API não expõe o token RFID.
 3. Com a ponte e o leitor preparados, siga o procedimento do README e aproxime o cartão dentro dos próximos 30 segundos para gravá-lo.
 4. Quando o cartão estiver vinculado, a tela mostra **Cartão vinculado**. **Gerar novo token** substitui o atual; **Revogar cartão** invalida o cartão para login automático.
 5. Para o login por aproximação no navegador, a instalação também precisa habilitar o listener RFID. Em uma sessão de convidado, aproxime o cartão; o bridge encaminha um código de uso único e o navegador o troca por uma sessão em cookie `HttpOnly`, sem receber JWT bruto.
@@ -109,6 +109,8 @@ Enquanto **Data e Hora** não for alterada, o campo acompanha o relógio do serv
 
 O cartão de cada empréstimo tem o botão **Detalhes** (também acessível pelo teclado). Usuários autenticados veem em **Detalhes** quem registrou e quem devolveu o empréstimo. Use o campo de busca (solicitante, responsável, equipamento e quem registrou) e a ordenação, um controle de dois botões **Mais antigos primeiro** / **Mais recentes primeiro**, para localizar um empréstimo. No celular, o campo de busca ("Buscar solicitante, equipamento…") ocupa a largura toda. Sem resultados, a tela diz "Nenhum resultado para x" e oferece **Limpar busca** ou **Limpar filtros**.
 
+**Devolver vários de uma vez:** marque a caixa ao lado do botão **Devolver** em cada empréstimo. Uma barra mostra quantos estão selecionados, com **Limpar seleção** e **Devolver selecionados**; depois de confirmar, tudo o que está pendente nesses empréstimos volta ao estoque.
+
 Os itens retornam à quantidade disponível depois da confirmação. **Data e Hora da Devolução** é preenchido automaticamente e pode ser editado; ao confirmar, a UI envia o timestamp ISO com offset selecionado, que o backend valida e persiste. Clientes antigos que não enviem esse campo continuam usando o horário atual do servidor.
 
 Se **Data e Hora da Devolução** não for alterada, o registro usa a hora do servidor no momento da confirmação. A devolução não pode ser anterior à retirada do empréstimo, e datas com mais de 5 minutos no futuro não são aceitas.
@@ -124,7 +126,7 @@ Empréstimos já devolvidos não podem ser excluídos.
 
 ### Agendamentos
 
-Na aba **Agendamentos**, cada linha mostra o responsável, os itens e, em **Quando**, o dia (**Hoje** ou a data) e a janela agendada. Abaixo do horário, um selo indica a situação:
+Na aba **Agendamentos**, a ordenação passa a ser **Mais próximos primeiro** / **Mais distantes primeiro**. Cada linha mostra o responsável, os itens e, em **Quando**, o dia (**Hoje** ou a data) e a janela agendada. Abaixo do horário, um selo indica a situação:
 
 - **Sem selo:** a retirada ainda não começou. Enquanto não pode ser confirmada, a linha diz **Retirada liberada a partir de** e o horário.
 - **Atrasado** (vermelho): o horário de início já passou e a retirada não foi confirmada, mas a janela ainda está aberta.
@@ -184,6 +186,8 @@ As abas e os menus de **Ocorrências** funcionam pelo teclado: setas e Home/End 
 
 1. Selecione uma ocorrência em **Manutenção** ou **Quebrado** e clique em **Resolver**.
 2. Preencha **Medidas tomadas** e clique em **Confirmar resolução**. O registro passa para **Resolvidos** e a quantidade volta a ficar disponível; para **Quebrado**, a contagem de quebrados também é ajustada.
+
+   Para resolver várias de uma vez, marque a caixa de cada linha e use **Resolver selecionadas** na barra que aparece; as **Medidas tomadas** valem para todas.
 3. Para remover definitivamente uma ocorrência, abra o menu da linha, clique em **Excluir** e confirme. Essa ação é irreversível e restrita a **Administrador**.
 
 Criar, editar e resolver exigem autenticação (**Editor** ou **Administrador**). O backend também aplica essas regras; a UI não deve ser usada como mecanismo de segurança.
@@ -194,7 +198,7 @@ Criar, editar e resolver exigem autenticação (**Editor** ou **Administrador**)
 
 ![Cadastros, aba Equipamentos, com Editar e Desativar em cada linha e um modelo desativado](manual/pt/11-cadastros-equipamentos.png)
 
-**Editar** e **Novo …** abrem o formulário no lugar da lista, com **Voltar**, um título e o nome do registro; **Cancelar** e **Salvar** ficam fixos no rodapé (acima do teclado do celular). **Voltar**, **Cancelar**, Esc ou salvar retornam à lista, mantendo a busca e a posição de rolagem. Cada linha mostra o ícone ou avatar, o nome com os selos, uma linha secundária (categoria e disponibilidade, cargo ou e-mail) e a autoria (**Criado por**, **Cadastrado por**, **Atualizado por**, só quando houver autor registrado). A lista não rola para os lados no celular.
+**Editar** e **Novo …** abrem o formulário no lugar da lista, com **Voltar**, um título e o nome do registro; **Salvar** fica fixo no rodapé (acima do teclado do celular). **Voltar**, Esc ou salvar retornam à lista, mantendo a busca e a posição de rolagem. Cada linha mostra o ícone ou avatar, o nome com os selos, uma linha secundária (categoria e disponibilidade, cargo ou e-mail) e a autoria (**Criado por**, **Cadastrado por**, **Atualizado por**, só quando houver autor registrado). A lista não rola para os lados no celular.
 
 - **Equipamentos:** **Categoria**, **Modelo** e **Quantidade**. **Editar** muda o **Modelo** (o nome) e o **Novo total**. O total não pode ficar abaixo das unidades em uso, nem deixar agendamentos futuros sem unidades suficientes. O nome não pode repetir o de outro modelo da mesma categoria (sem diferenciar maiúsculas, minúsculas e espaços). O nome novo aparece também nos empréstimos antigos, o que serve para corrigir um erro de digitação; se o modelo foi trocado por outro, cadastre um novo e desative o antigo.
 
@@ -202,10 +206,10 @@ Criar, editar e resolver exigem autenticação (**Editor** ou **Administrador**)
 
   **Desativar** tira o modelo de **Novo empréstimo**, dos agendamentos e dos totais do **Dashboard** e do **Início**; o histórico continua igual e **Reativar** o traz de volta. O sistema recusa desativar enquanto houver unidades emprestadas ou agendadas (inclusive agendamentos expirados ainda não resolvidos) ou ocorrências de **Manutenção** ou **Quebrado** abertas.
 - **Responsáveis:** **Nome** e **Cargo**. Podem ser editados, desativados e reativados; responsáveis inativos não aparecem no formulário de **Novo empréstimo**, mas os empréstimos antigos continuam no histórico.
-- **Usuários:** **Nome**, **E-mail / Login** (deve ser um e-mail), **Senha** e **Nível de acesso** (**Administrador** ou **Editor**). Nome, nível de acesso e login podem ser editados, e o usuário pode ser desativado ou reativado (com confirmação); usuários desativados mostram o selo **Inativo**, e logins que não são e-mails válidos mostram um aviso. **Redefinir senha** e **Cartão RFID** ficam no menu **⋯** da linha; o selo **Cartão vinculado** aparece quando há cartão. O e-mail fica em uma linha (se não couber, termina em reticências e aparece inteiro ao passar o mouse). Você não pode desativar nem rebaixar a própria conta, nem remover o último administrador ativo. A recuperação de senha só funciona se a caixa de e-mail do login realmente existir.
+- **Usuários:** **Nome**, **E-mail / Login** (deve ser um e-mail), **Senha** e **Nível de acesso** (**Administrador** ou **Editor**). Nome, nível de acesso e login podem ser editados, e o usuário pode ser desativado ou reativado (com confirmação); usuários desativados mostram o selo **Inativo**, e logins que não são e-mails válidos mostram o selo laranja **Sem e-mail** (sem e-mail, a recuperação de senha não funciona). **Redefinir senha** e **Cartão de acesso** ficam no menu **⋯** da linha; o selo **Cartão vinculado** aparece quando há cartão. O e-mail fica em uma linha (se não couber, termina em reticências e aparece inteiro ao passar o mouse). Você não pode desativar nem rebaixar a própria conta (o formulário avisa abaixo de **Nível de acesso**), nem remover o último administrador ativo. A recuperação de senha só funciona se a caixa de e-mail do login realmente existir.
 - **Categorias:** **Nome da categoria**, com o ícone dos equipamentos daquela categoria. **Editar** renomeia (o nome não pode repetir o de outra, sem diferenciar maiúsculas e espaços). **Desativar** tira a categoria do campo **Categoria** ao cadastrar equipamento e só é possível quando ela não tem equipamento ativo.
 
-No menu **⋯** de um usuário, **Cartão RFID** abre a tela de vínculo. Depois do vínculo, use **Gerar novo token** (substitui o atual), **Copiar token** quando disponível ou **Revogar cartão**. O token é sensível: não o publique nem o inclua em relatórios.
+No menu **⋯** de um usuário, **Cartão de acesso** abre a tela de vínculo. Depois do vínculo, use **Gerar novo token** (substitui o atual), **Copiar token** quando disponível ou **Revogar cartão**. O token é sensível: não o publique nem o inclua em relatórios.
 
 **Redefinir senha**, no menu **⋯** de cada usuário, abre a tela para definir uma senha temporária. Preencha **Nova senha** e **Confirmar nova senha**: são exigidos pelo menos 12 caracteres, com letra maiúscula, letra minúscula, número e símbolo (máximo de 72 bytes). Ao confirmar, todas as sessões abertas do usuário são encerradas e a ação é registrada na auditoria como `PASSWORD_RESET`. Entregue a senha temporária por um canal seguro e oriente o usuário a trocá-la em **Segurança**. Para a sua própria conta, use **Segurança** (o menu avisa e não abre a tela).
 

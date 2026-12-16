@@ -42,8 +42,8 @@ The browser uses cookie-only sessions with an `HttpOnly` cookie and a JWT lifeti
 
 RFID is an alternative login path, not a system requirement or a replacement for password login.
 
-1. An **Administrator** opens **Records → Users**, opens the account's **⋯** menu and chooses **RFID Card**.
-2. On the **RFID Card** screen (opened in place of the **Records** list, with **Back**), use **Generate token and link card**. The backend sends the credential to the bridge for writing and returns confirmation only; the API response does not expose the RFID token.
+1. An **Administrator** opens **Records → Users**, opens the account's **⋯** menu and chooses **Access card** (the RFID card).
+2. On the **Access card** screen (opened in place of the **Records** list, with **Back**), use **Generate token and link card**. The backend sends the credential to the bridge for writing and returns confirmation only; the API response does not expose the RFID token.
 3. With the bridge and reader ready, follow the README procedure and tap the card within the next 30 seconds to write it.
 4. Once linked, the screen shows **Card linked**. **Generate new token** replaces the current token; **Revoke card** invalidates that card for automatic login.
 5. For browser-side tap login, the installation must also enable the RFID listener. While in Guest Mode, tap the card; the bridge sends a one-time code that the browser exchanges for an `HttpOnly` session cookie, without receiving a raw JWT.
@@ -109,6 +109,8 @@ While **Date and Time** is untouched, the field follows the server clock and the
 
 Each loan card has a **Details** button (also keyboard accessible). Signed-in users see in **Details** who registered and who returned the loan. Use the search box (requester, responsible, equipment and who registered it) and the sort control, two buttons **Oldest first** / **Newest first**, to find a loan. On mobile, the search field ("Search requester, equipment…") takes the full width. With no results the screen says "No results for x" and offers **Clear search** or **Clear filters**.
 
+**Return several at once:** tick the box next to each loan's **Return** button. A bar shows how many are selected, with **Clear selection** and **Return selected**; after you confirm, everything still pending on those loans goes back to stock.
+
 Items become available again after confirmation. **Return Date and Time** is filled automatically and can be edited; on confirmation the UI sends the selected offset-aware ISO timestamp, which the backend validates and persists. Older clients that omit the field continue to use server-current time.
 
 If **Return Date and Time** is untouched, the record uses the server time at the moment of confirmation. A return cannot be earlier than the loan's checkout, and dates more than 5 minutes in the future are not accepted.
@@ -124,7 +126,7 @@ Loans that were already returned cannot be deleted.
 
 ### Schedules
 
-On the **Schedules** tab, each row shows the responsible person, the items and, under **When**, the day (**Today** or the date) and the scheduled window. Below the time, a badge shows the situation:
+On the **Schedules** tab, the sort becomes **Soonest first** / **Latest first**. Each row shows the responsible person, the items and, under **When**, the day (**Today** or the date) and the scheduled window. Below the time, a badge shows the situation:
 
 - **No badge:** the pickup has not started yet. While it cannot be confirmed, the row reads **Pickup available from** and the time.
 - **Overdue** (red): the start time has passed and the pickup has not been confirmed, but the window is still open.
@@ -184,6 +186,8 @@ The **Incidents** tabs and menus work with the keyboard: arrows and Home/End to 
 
 1. Select an issue in **Maintenance** or **Broken** and click **Resolve**.
 2. Fill in **Measures taken** and click **Confirm resolution**. The record moves to **Resolved** and the quantity becomes available again; for **Broken**, the broken count is adjusted as well.
+
+   To resolve several at once, tick the box on each row and use **Resolve selected** in the bar that appears; the **Measures taken** apply to all of them.
 3. To permanently remove an issue, open the row's menu, click **Delete**, and confirm. This is irreversible and restricted to **Administrator**.
 
 Creating, editing, and resolving require authentication (**Editor** or **Administrator**). The backend enforces these rules too; the UI must not be used as a security mechanism.
@@ -194,7 +198,7 @@ Creating, editing, and resolving require authentication (**Editor** or **Adminis
 
 ![Records, Equipment tab, with Edit and Deactivate on each row and one deactivated model](manual/en/11-cadastros-equipamentos.png)
 
-**Edit** and **New …** open the form in place of the list, with **Back**, a title and the record name; **Cancel** and **Save** stay fixed at the bottom (above the phone keyboard). **Back**, **Cancel**, Esc or saving return to the list, keeping the search and scroll position. Each row shows the icon or avatar, the name with its badges, a secondary line (category and availability, role, or email) and authorship (**Created by**, **Registered by**, **Updated by**, only when an author is recorded). The list does not scroll sideways on phones.
+**Edit** and **New …** open the form in place of the list, with **Back**, a title and the record name; **Save** stays fixed at the bottom (above the phone keyboard). **Back**, Esc or saving return to the list, keeping the search and scroll position. Each row shows the icon or avatar, the name with its badges, a secondary line (category and availability, role, or email) and authorship (**Created by**, **Registered by**, **Updated by**, only when an author is recorded). The list does not scroll sideways on phones.
 
 - **Equipment:** **Category**, **Model**, and **Quantity**. **Edit** changes the **Model** (the name) and the **New total**. The total cannot go below the units in use, nor leave future schedules without enough units. The name cannot repeat another model's in the same category (ignoring upper/lower case and spaces). The new name also shows on past loans, which is meant for fixing a typo; if the model was replaced by another, register a new one and deactivate the old one.
 
@@ -202,10 +206,10 @@ Creating, editing, and resolving require authentication (**Editor** or **Adminis
 
   **Deactivate** removes the model from **New loan**, from schedules and from the **Dashboard** and **Home** totals; the history stays the same and **Reactivate** brings it back. Deactivation is refused while units are on loan or scheduled (including expired schedules not yet resolved) or while **Maintenance** or **Broken** incidents are open.
 - **Responsible Parties:** **Name** and **Role**. They can be edited, deactivated and reactivated; inactive responsible parties do not appear in the **New loan** form, but older loans stay in the history.
-- **Users:** **Name**, **Email / Login** (must be an email), **Password**, and **Access level** (**Administrator** or **Editor**). Name, access level and login can be edited, and the user can be deactivated or reactivated (with confirmation); deactivated users show an **Inactive** badge, and logins that are not valid emails show a warning. **Reset password** and **RFID Card** sit in the row's **⋯** menu; the **Card linked** badge appears when there is a card. The email stays on one line (when it does not fit it ends with an ellipsis and shows in full on hover). You cannot deactivate or demote your own account, nor remove the last active administrator. Password recovery only works if the login's mailbox really exists.
+- **Users:** **Name**, **Email / Login** (must be an email), **Password**, and **Access level** (**Administrator** or **Editor**). Name, access level and login can be edited, and the user can be deactivated or reactivated (with confirmation); deactivated users show an **Inactive** badge, and logins that are not valid emails show the orange **No e-mail** badge (without an email, password recovery does not work). **Reset password** and **Access card** sit in the row's **⋯** menu; the **Card linked** badge appears when there is a card. The email stays on one line (when it does not fit it ends with an ellipsis and shows in full on hover). You cannot deactivate or demote your own account (the form says so below **Access level**), nor remove the last active administrator. Password recovery only works if the login's mailbox really exists.
 - **Categories:** **Category Name**, with the icon of that category's equipment. **Edit** renames it (the name cannot repeat another's, ignoring case and spaces). **Deactivate** removes the category from the **Category** field when registering equipment and is only possible when it has no active equipment.
 
-In a user's **⋯** menu, **RFID Card** opens the linking screen. After linking, use **Generate new token** (replaces the current one), **Copy token** when available, or **Revoke card**. Treat the token as sensitive; do not publish it or include it in reports.
+In a user's **⋯** menu, **Access card** opens the linking screen. After linking, use **Generate new token** (replaces the current one), **Copy token** when available, or **Revoke card**. Treat the token as sensitive; do not publish it or include it in reports.
 
 **Reset password**, in each user's **⋯** menu, opens the screen to set a temporary password. Fill in **New password** and **Confirm new password**: at least 12 characters with an uppercase letter, a lowercase letter, a number and a symbol are required (72 bytes maximum). On confirmation, all of the user's open sessions are ended and the action is recorded in the audit log as `PASSWORD_RESET`. Hand over the temporary password through a secure channel and ask the user to change it in **Security**. For your own account, use **Security** (the menu shows a notice instead of opening the screen).
 
