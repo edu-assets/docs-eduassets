@@ -30,6 +30,7 @@ Este repositório não publica nem reinicia a API, não altera a VM Oracle e nã
 - [Referência da API](public/docs/REFERENCIA_API.md) · [API Reference](public/docs/API_REFERENCE.md)
 - [Modelo de Dados](public/docs/MODELO_DE_DADOS.md) · [Data Model](public/docs/DATA_MODEL.md)
 - [Histórico de alterações](public/docs/CHANGELOG.md) · [Changelog](public/docs/CHANGELOG_EN.md) · [Roadmap](public/docs/ROADMAP.md) · [Roadmap](public/docs/ROADMAP_EN.md)
+- [Do JavaScript ao React](public/docs/EVOLUCAO.md) · [From JavaScript to React](public/docs/EVOLUTION.md)
 - [Desenvolvimento](public/docs/DESENVOLVIMENTO.md) · [Development](public/docs/DEVELOPMENT.md)
 - [Implantação](public/docs/GUIA_IMPLANTACAO.md) · [Deployment](public/docs/DEPLOYMENT.md)
 - [Hospedagem](public/docs/Hospedagem.md) · [Hosting](public/docs/Hosting.md)
