@@ -1,6 +1,6 @@
-# Runbook — redefinição emergencial de senha administrativa
+# Runbook: redefinição emergencial de senha administrativa
 
-**Use primeiro a interface:** desde a v1.1.0, qualquer administrador redefine a senha de outra conta em **Cadastros → Usuários → Redefinir senha** (`POST /usuarios/:id/password-reset`), com auditoria `PASSWORD_RESET` e revogação de sessões. Este runbook é só para quando **nenhum** administrador consegue entrar.
+**Use primeiro a interface:** desde a v1.1.0, qualquer administrador redefine a senha de outra conta em **Cadastros → Usuários → Redefinir senha** (`POST /usuarios/:id/password-reset`), com auditoria `PASSWORD_RESET` e revogação de sessões. Escrevi este runbook só para quando **nenhum** administrador consegue entrar.
 
 Este procedimento é para recuperação controlada de uma conta administrativa quando o fluxo autenticado de troca de senha não pode ser usado. Ele exige acesso autorizado ao PostgreSQL e deve ser executado com backup recente e janela de manutenção aprovada.
 

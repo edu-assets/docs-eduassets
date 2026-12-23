@@ -2,17 +2,17 @@
 
 [Português](README_PT.md) · [Frontend overview](https://github.com/edu-assets/app-eduassets/blob/main/README.md) · [Backend overview](https://github.com/edu-assets/api-eduassets/blob/main/README.md)
 
-This repository is the canonical source for eduAssets documentation shared by the frontend, backend, and portfolio. Public project guides are bilingual. The documentation is hosted at https://docs.eduassets.tech; the application keeps its catalog and reader code in app-eduassets, while this repository owns the Markdown.
+In this repository I maintain the eduAssets documentation shared by the frontend, the backend and the site. I write the public guides in Portuguese and English and host them at https://docs.eduassets.tech. The catalog and reader live in app-eduassets; the Markdown lives here.
 
 **Project status:** official version 2.0.0, released 2026-12-22. The bilingual [changelog](public/docs/CHANGELOG_EN.md) records the release and prior dated history.
 
 ## Repository layout
 
-- `public/docs/` — bilingual project, architecture, API, development, deployment, operations, and hardware guides, plus the existing PDF/image manuals. These are the documents intended for the in-app documentation modal.
-- `operations/backend/` — maintainer recovery procedure and Nginx deployment-template guides. They are outside the app’s modal catalog and refer to sample configuration files in the backend repository. The recovery guide contains no passwords or production connection strings; use it only with authorized database access and an approved recovery window.
-- `README_PT.md` — this repository guide in Brazilian Portuguese.
+- `public/docs/`: bilingual project, architecture, API, development, deployment, operations, and hardware guides, plus the existing PDF/image manuals. These are the documents intended for the in-app documentation modal.
+- `operations/backend/`: password recovery procedure and Nginx deployment-template guides. They are outside the app's modal catalog and refer to sample configuration files in the backend repository. The recovery guide contains no passwords or production connection strings; use it only with authorized database access and an approved recovery window.
+- `README_PT.md`: this repository guide in Brazilian Portuguese.
 
-The `public/docs/` path is intentional and keeps stable filenames for clients. The canonical public host is https://docs.eduassets.tech, serving files under `/docs/`. The browser app fetches modal Markdown from an immutable docs commit pinned in `app-eduassets/src/core/docs/docsService.ts`; it does not use `VITE_DOCS_BASE_URL`. If the pinned request fails or returns a non-success response, the app uses its bundled `public/docs/` fallback. Repository privacy does not control access to already-hosted public guides.
+I chose the `public/docs/` path to keep stable filenames for clients. The canonical public host is https://docs.eduassets.tech, serving files under `/docs/`. The browser app fetches modal Markdown from an immutable docs commit pinned in `app-eduassets/src/core/docs/docsService.ts`; it does not use `VITE_DOCS_BASE_URL`. If the pinned request fails or returns a non-success response, the app uses its bundled `public/docs/` fallback. Repository privacy does not control access to already-hosted public guides.
 
 ## Editing and release
 
@@ -35,4 +35,4 @@ The documentation repository does not deploy or restart the API, alter the Oracl
 - [Deployment](public/docs/DEPLOYMENT.md) · [Implantação](public/docs/GUIA_IMPLANTACAO.md)
 - [Hosting](public/docs/Hosting.md) · [Hospedagem](public/docs/Hospedagem.md)
 - [Operations and Recovery](public/docs/OPERATIONS_AND_RECOVERY.md) · [Operação e Recuperação](public/docs/OPERACAO_E_RECUPERACAO.md)
-- Maintainer guides: [Password recovery](operations/backend/ADMIN_PASSWORD_RESET_RUNBOOK.md) · [Nginx templates (EN)](operations/backend/nginx/README.md) · [Nginx templates (PT)](operations/backend/nginx/README_PT.md)
+- Maintenance: [Password recovery](operations/backend/ADMIN_PASSWORD_RESET_RUNBOOK.md) · [Nginx templates (EN)](operations/backend/nginx/README.md) · [Nginx templates (PT)](operations/backend/nginx/README_PT.md)

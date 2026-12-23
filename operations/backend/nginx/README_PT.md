@@ -1,6 +1,6 @@
 # Templates de implantação Nginx
 
-`eduassets-api.conf.example` é um template para operadores, não uma configuração de produção ativa ou verificada ([template no repositório backend](https://github.com/edu-assets/api-eduassets/blob/main/deploy/nginx/eduassets-api.conf.example)). Substitua hostname e caminhos dos certificados somente depois de configurar DNS e TLS.
+Deixei em `eduassets-api.conf.example` um template para você adaptar, não uma configuração de produção ativa ou verificada ([template no repositório backend](https://github.com/edu-assets/api-eduassets/blob/main/deploy/nginx/eduassets-api.conf.example)). Substitua hostname e caminhos dos certificados somente depois de configurar DNS e TLS.
 
 O repositório backend também fornece [`eduassets-cloudflare-realip.conf.example`](https://github.com/edu-assets/api-eduassets/blob/main/deploy/nginx/eduassets-cloudflare-realip.conf.example), baseado nas fontes oficiais de ranges da Cloudflare. Confira a lista imediatamente antes da instalação e periodicamente; copie os ranges revisados para `/etc/nginx/snippets/eduassets-cloudflare-realip.conf`. Valide a configuração completa do Nginx com `nginx -t` e restrinja o tráfego de entrada para a origem aos ranges autorizados, tanto na segurança de rede da nuvem quanto no firewall do host.
 

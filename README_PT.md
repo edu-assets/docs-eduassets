@@ -2,17 +2,17 @@
 
 [English](README.md) · [Visão geral do Frontend](https://github.com/edu-assets/app-eduassets/blob/main/README_PT.md) · [Visão geral do Backend](https://github.com/edu-assets/api-eduassets/blob/main/README_PT.md)
 
-Este repositório é a fonte canônica da documentação do eduAssets, compartilhada pelo frontend, backend e portfólio. Os guias públicos são bilíngues. A documentação é hospedada em https://docs.eduassets.tech; o aplicativo mantém o catálogo e o leitor em app-eduassets, enquanto este repositório mantém os arquivos Markdown.
+Neste repositório mantenho a documentação do eduAssets, compartilhada pelo frontend, pelo backend e pelo site. Escrevo os guias públicos em português e inglês e os hospedo em https://docs.eduassets.tech. O catálogo e o leitor ficam no app-eduassets; os arquivos Markdown ficam aqui.
 
 **Status do projeto:** versão oficial 2.0.0, publicada em 22/12/2026. O [histórico de alterações](public/docs/CHANGELOG.md) registra a versão e os fatos históricos datados.
 
 ## Estrutura do repositório
 
-- `public/docs/` — guias bilíngues de uso, arquitetura, API, desenvolvimento, implantação, operação e hardware, além dos manuais PDF/imagens existentes. Estes são os documentos destinados ao modal de documentação do aplicativo.
-- `operations/backend/` — procedimento de recuperação para mantenedores e guias dos templates de implantação Nginx. Não fazem parte do catálogo do modal e apontam aos arquivos de configuração de exemplo no repositório backend. O runbook de recuperação não contém senhas nem URLs de conexão de produção; use-o somente com acesso autorizado ao banco de dados e janela aprovada.
-- `README.md` — este guia em inglês.
+- `public/docs/`: guias bilíngues de uso, arquitetura, API, desenvolvimento, implantação, operação e hardware, além dos manuais PDF/imagens existentes. Estes são os documentos destinados ao modal de documentação do aplicativo.
+- `operations/backend/`: procedimento de recuperação de senha e guias dos templates de implantação Nginx. Não fazem parte do catálogo do modal e apontam aos arquivos de configuração de exemplo no repositório backend. O runbook de recuperação não contém senhas nem URLs de conexão de produção; use-o somente com acesso autorizado ao banco de dados e janela aprovada.
+- `README.md`: este guia em inglês.
 
-O caminho `public/docs/` é intencional e mantém nomes estáveis para os clientes. O host público canônico é https://docs.eduassets.tech, que serve os arquivos em `/docs/`. O navegador carrega o Markdown do modal a partir de um commit imutável, fixado em `app-eduassets/src/core/docs/docsService.ts`; o app não usa `VITE_DOCS_BASE_URL`. Se a requisição fixada falhar ou retornar resposta sem sucesso, o app usa o fallback `public/docs/` incluído no frontend. A privacidade do repositório não controla o acesso aos guias públicos já hospedados.
+Escolhi o caminho `public/docs/` para manter nomes estáveis para os clientes. O host público canônico é https://docs.eduassets.tech, que serve os arquivos em `/docs/`. O navegador carrega o Markdown do modal a partir de um commit imutável, fixado em `app-eduassets/src/core/docs/docsService.ts`; o app não usa `VITE_DOCS_BASE_URL`. Se a requisição fixada falhar ou retornar resposta sem sucesso, o app usa o fallback `public/docs/` incluído no frontend. A privacidade do repositório não controla o acesso aos guias públicos já hospedados.
 
 ## Edição e publicação
 
@@ -35,4 +35,4 @@ Este repositório não publica nem reinicia a API, não altera a VM Oracle e nã
 - [Implantação](public/docs/GUIA_IMPLANTACAO.md) · [Deployment](public/docs/DEPLOYMENT.md)
 - [Hospedagem](public/docs/Hospedagem.md) · [Hosting](public/docs/Hosting.md)
 - [Operação e Recuperação](public/docs/OPERACAO_E_RECUPERACAO.md) · [Operations and Recovery](public/docs/OPERATIONS_AND_RECOVERY.md)
-- Guias de mantenedores: [Recuperação de senha](operations/backend/ADMIN_PASSWORD_RESET_RUNBOOK.md) · [Templates Nginx (PT)](operations/backend/nginx/README_PT.md) · [Nginx templates (EN)](operations/backend/nginx/README.md)
+- Manutenção: [Recuperação de senha](operations/backend/ADMIN_PASSWORD_RESET_RUNBOOK.md) · [Templates Nginx (PT)](operations/backend/nginx/README_PT.md) · [Nginx templates (EN)](operations/backend/nginx/README.md)
