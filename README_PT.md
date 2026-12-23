@@ -25,7 +25,7 @@ Este repositório não publica nem reinicia a API, não altera a VM Oracle e nã
 
 ## Guias principais
 
-- [Documentação oficial](public/docs/DOCUMENTACAO.md) · [Official documentation](public/docs/DOCUMENTATION.md): o sistema inteiro em um documento
+- [Documentação oficial](public/docs/DOCUMENTACAO.md) · [Official documentation](public/docs/DOCUMENTATION.md): como o sistema funciona por dentro e como foi desenvolvido
 - [Manual do Usuário](public/docs/MANUAL_USUARIO.md) · [User Manual](public/docs/USER_MANUAL.md)
 - [Arquitetura](public/docs/ARQUITETURA.md) · [Architecture](public/docs/ARCHITECTURE.md)
 - [Referência da API](public/docs/REFERENCIA_API.md) · [API Reference](public/docs/API_REFERENCE.md)

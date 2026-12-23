@@ -25,7 +25,7 @@ The documentation repository does not deploy or restart the API, alter the Oracl
 
 ## Main guides
 
-- [Official documentation](public/docs/DOCUMENTATION.md) · [Documentação oficial](public/docs/DOCUMENTACAO.md): the whole system in one document
+- [Official documentation](public/docs/DOCUMENTATION.md) · [Documentação oficial](public/docs/DOCUMENTACAO.md): how the system works inside and how it was developed
 - [User Manual (English)](public/docs/USER_MANUAL.md) · [Manual do Usuário](public/docs/MANUAL_USUARIO.md)
 - [Architecture](public/docs/ARCHITECTURE.md) · [Arquitetura](public/docs/ARQUITETURA.md)
 - [API Reference](public/docs/API_REFERENCE.md) · [Referência da API](public/docs/REFERENCIA_API.md)
