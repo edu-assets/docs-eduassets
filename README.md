@@ -4,7 +4,7 @@
 
 In this repository I maintain the eduAssets documentation shared by the frontend, the backend and the site. I write the public guides in Portuguese and English and host them at https://docs.eduassets.tech. The catalog and reader live in app-eduassets; the Markdown lives here.
 
-**Project status:** official version 2.0.0, released 2026-12-22. The bilingual [changelog](public/docs/CHANGELOG_EN.md) records the release and prior dated history.
+**Project status:** official version 2.1.0, released 2026-12-23. The bilingual [changelog](public/docs/CHANGELOG_EN.md) records the release and prior dated history.
 
 ## Repository layout
 

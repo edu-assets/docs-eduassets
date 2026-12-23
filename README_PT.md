@@ -4,7 +4,7 @@
 
 Neste repositório mantenho a documentação do eduAssets, compartilhada pelo frontend, pelo backend e pelo site. Escrevo os guias públicos em português e inglês e os hospedo em https://docs.eduassets.tech. O catálogo e o leitor ficam no app-eduassets; os arquivos Markdown ficam aqui.
 
-**Status do projeto:** versão oficial 2.0.0, publicada em 22/12/2026. O [histórico de alterações](public/docs/CHANGELOG.md) registra a versão e os fatos históricos datados.
+**Status do projeto:** versão oficial 2.1.0, publicada em 23/12/2026. O [histórico de alterações](public/docs/CHANGELOG.md) registra a versão e os fatos históricos datados.
 
 ## Estrutura do repositório
 
